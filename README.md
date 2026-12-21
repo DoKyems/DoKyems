@@ -35,7 +35,7 @@ I built and released MOViT for iOS and the web. An athlete can move through a re
 
 I proposed and implemented a hybrid attack that combines missed detections with false detections. I designed and ran experiments comparing YOLO on clean VisDrone images, each attack separately, and the combined attack. I analyzed detection performance alongside image similarity.
 
-[Results](https://github.com/DoKyems/janusnet-portfolio#results) · [Video demo instructions](https://github.com/DoKyems/janusnet-portfolio#run-the-demo) · [Code](https://github.com/DoKyems/janusnet-portfolio)
+[Results](https://github.com/DoKyems/janusnet-portfolio#validation-results) · [Video demo instructions](https://github.com/DoKyems/janusnet-portfolio#run-the-demo) · [Code](https://github.com/DoKyems/janusnet-portfolio)
 
 ### ForensiFace
 
