@@ -52,7 +52,7 @@ I implemented the preprocessing, inference and visualization pipeline. RetinaFac
 
 ## Client work
 
-### [Jinsimwoo · 진심우](https://github.com/DoKyems/Jinsimwoo)
+### [Jinsimwoo · Restaurant Operations Suite](https://github.com/DoKyems/Jinsimwoo)
 
 *Paid client project · Jun 2026 – Present · In use at the restaurant*
 
