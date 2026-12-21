@@ -1,52 +1,61 @@
 # Do-Gyeom Kim
 
-I study medical image analysis and computer vision at Hansung University. My research focuses on training compact models with limited data and evaluating how vision models respond to changes in their inputs.
+**Medical image analysis · Computer vision**　/　Hansung University, Seoul
+
+I study how to train compact vision models with limited data and how small changes to an image affect their predictions.
 
 ## Research
 
 ### [PMSLK-Net](https://github.com/DoKyems/PMSLK-Net) · Brain tumor classification from MRI
 
-I co-designed and implemented a multi-scale CNN and proposed pruning its branches separately. I selected the baseline models and evaluation metrics, co-designed the ablation studies, and ran the experiments. I co-wrote the manuscript as first author with Prof. Sung Hoon Jung.
+*First author · Supervised by Prof. Sung Hoon Jung · Manuscript prepared for submission*
 
-[Model and training code](https://github.com/DoKyems/PMSLK-Net) · [Experiments](https://github.com/DoKyems/PMSLK-Net#experiments) · [Reproduction guide](https://github.com/DoKyems/PMSLK-Net#reproduce-a-result)
+I co-designed and implemented a multi-scale CNN and proposed pruning each branch separately. I chose the baselines and evaluation metrics, co-designed the ablation studies, ran the experiments and co-wrote the manuscript with Prof. Jung.
 
-## Computer vision projects
+[Model and training](https://github.com/DoKyems/PMSLK-Net)　·　[Experiments](https://github.com/DoKyems/PMSLK-Net#experiments)　·　[Reproduction guide](https://github.com/DoKyems/PMSLK-Net#reproduce-a-result)
+
+## Selected projects
+
+| Project | What I built | Explore |
+| :--- | :--- | :--- |
+| [Blood cell classification](#blood-cell-classification) | A DINOv2 classifier evaluated under FGSM perturbations | [Study design](#blood-cell-classification) |
+| [MOViT](#movit) | 3D sports motion analysis with synchronized video and joint angles | [Web](https://movit3d.com/) · [iOS](https://apps.apple.com/kr/app/movit/id6842790304) |
+| [JanusNet](https://github.com/DoKyems/JanusNet) | A hybrid attack on aerial object detection | [Results](https://github.com/DoKyems/JanusNet#validation-results) · [Demo](https://github.com/DoKyems/JanusNet#run-the-demo) |
+| [ForensiFace](#forensiface) | Frame-level deepfake detection and visual explanations | [Inference pipeline](#forensiface) |
+| [Jinsimwoo](https://github.com/DoKyems/Jinsimwoo) | A staff app, timekeeping tool and digital menu used at the restaurant | [Screens](https://github.com/DoKyems/Jinsimwoo) · [Code](https://github.com/DoKyems/Jinsimwoo/tree/main/apps) |
 
 ### Blood cell classification
 
-*Individual course project · Sep–Dec 2025*
+*Individual course project · Sep – Dec 2025*
 
-How does the strength of an image perturbation affect a blood cell classifier? I fine-tuned selected layers of DINOv2 and trained the classifier with adversarial examples. I evaluated the model at several perturbation levels using the fast gradient sign method (FGSM).
+I fine-tuned selected layers of DINOv2 to classify blood cell images, trained the classifier on adversarial examples and tested it at several FGSM perturbation strengths.
 
 ### MOViT
 
-*Independent project · 3D sports motion analysis*
+*Independent project · Sep 2026 – Present · [Web](https://movit3d.com/) · [App Store](https://apps.apple.com/kr/app/movit/id6842790304)*
 
-I built and released MOViT for iOS and the web. An athlete can move through a recording and see the corresponding 3D pose and joint angles at the same instant.
+I built and released an iOS and web app that lets athletes scrub through a recording and inspect their 3D pose at any frame. I integrated person detection, tracking and 3D pose estimation, then calculated joint angles from smoothed poses and synchronized the plots with playback.
 
-- Integrated person detection and tracking with 3D pose estimation.
-- Computed joint angles from smoothed pose sequences and synchronized the plots with video and 3D playback.
+### [JanusNet](https://github.com/DoKyems/JanusNet)
 
-[Web app](https://movit3d.com/) · [App Store](https://apps.apple.com/kr/app/movit/id6842790304)
+*Team capstone · Mar – Jun 2026 · Top Excellence Award*
 
-### [JanusNet](https://github.com/DoKyems/janusnet-portfolio)
+I proposed and implemented a hybrid attack that causes YOLO to miss real objects and report false detections. I compared each attack with the combined method and a clean baseline on VisDrone, measuring both detection accuracy and image similarity.
 
-*Team capstone · Mar–Jun 2026 · Object detection on drone footage*
-
-I proposed and implemented a hybrid attack that combines missed detections with false detections. I designed and ran experiments comparing YOLO on clean VisDrone images, each attack separately, and the combined attack. I analyzed detection performance alongside image similarity.
-
-[Results](https://github.com/DoKyems/janusnet-portfolio#validation-results) · [Video demo instructions](https://github.com/DoKyems/janusnet-portfolio#run-the-demo) · [Code](https://github.com/DoKyems/janusnet-portfolio)
+[Validation table](https://github.com/DoKyems/JanusNet#validation-results)　·　[Training](https://github.com/DoKyems/JanusNet/tree/main/training)　·　[Video renderer](https://github.com/DoKyems/JanusNet/tree/main/demo)
 
 ### ForensiFace
 
-*Team capstone · Mar–Jun 2026 · Video deepfake detection*
+*Team capstone · Mar – Jun 2026 · Outstanding Project Award*
 
-I implemented the inference and visualization pipeline for a web application. The pipeline detects faces with RetinaFace, preprocesses each crop, and runs EfficientNet-B4 on individual frames. I used LayerCAM to show which facial regions contributed to each prediction alongside the frame scores.
+I implemented the preprocessing, inference and visualization pipeline. RetinaFace locates faces in each frame, EfficientNet-B4 scores each crop, and LayerCAM highlights the regions that influenced the prediction.
 
-## Software
+## Client work
 
-### [Jinsimwoo · 진심우](https://github.com/DoKyems/jinsimwoo-portfolio)
+### [Jinsimwoo · 진심우](https://github.com/DoKyems/Jinsimwoo)
 
-I built a staff app, a digital menu, and an attendance reconciliation tool for a restaurant. The staff app connects reservations with table assignments and shift schedules. The attendance tool matches clock-in and clock-out records from the app and spreadsheets, including shifts that end after midnight.
+*Paid client project · Jun 2026 – Present · In use at the restaurant*
 
-[Staff app](https://github.com/DoKyems/jinsimwoo-portfolio/tree/main/apps/operations) · [Digital menu](https://github.com/DoKyems/jinsimwoo-portfolio/tree/main/apps/menu) · [Attendance](https://github.com/DoKyems/jinsimwoo-portfolio/tree/main/apps/operations/app/office) · [Screenshots and setup](https://github.com/DoKyems/jinsimwoo-portfolio)
+The owner commissioned me to build tools for reservations, table assignments, shift scheduling and menu updates. I also built a timekeeping tool that reconciles app and spreadsheet records when shifts end after midnight.
+
+[Staff app](https://github.com/DoKyems/Jinsimwoo/tree/main/apps/operations)　·　[Attendance](https://github.com/DoKyems/Jinsimwoo/tree/main/apps/operations/app/office)　·　[Digital menu](https://github.com/DoKyems/Jinsimwoo/tree/main/apps/menu)
