@@ -21,7 +21,7 @@ I co-designed and implemented a multi-scale CNN and proposed pruning each branch
 | [Blood cell classification](https://github.com/DoKyems/BloodCell-DINOv2) | A DINOv2 classifier evaluated under FGSM perturbations | [Results](https://github.com/DoKyems/BloodCell-DINOv2#two-ways-to-test-the-same-checkpoints) · [Code](https://github.com/DoKyems/BloodCell-DINOv2/tree/main/src) |
 | [MOViT](https://github.com/DoKyems/MOViT) | 3D sports motion analysis with synchronized video and joint angles | [Web](https://movit3d.com/) · [iOS](https://apps.apple.com/kr/app/movit/id6842790304) |
 | [JanusNet](https://github.com/DoKyems/JanusNet) | A hybrid attack on aerial object detection | [Results](https://github.com/DoKyems/JanusNet#validation-results) · [Demo](https://github.com/DoKyems/JanusNet#run-the-demo) |
-| [ForensiFace](#forensiface) | Frame-level deepfake detection and visual explanations | [Inference pipeline](#forensiface) |
+| [ForensiFace](https://github.com/DoKyems/ForensiFace) | Frame-level deepfake detection and visual explanations | [Report](https://github.com/DoKyems/ForensiFace#inside-the-analysis-report) · [Code](https://github.com/DoKyems/ForensiFace/blob/main/api.py) |
 | [Jinsimwoo](https://github.com/DoKyems/Jinsimwoo) | A staff app, timekeeping tool and digital menu used at the restaurant | [Screens](https://github.com/DoKyems/Jinsimwoo) · [Code](https://github.com/DoKyems/Jinsimwoo/tree/main/apps) |
 
 ### Blood cell classification
@@ -52,15 +52,9 @@ I proposed and implemented a hybrid attack that causes YOLO to miss real objects
 
 *Team capstone · Mar – Jun 2026 · Outstanding Project Award*
 
-I built the AI pipeline for reviewing suspected deepfake videos. My work covered face preprocessing, inference with an existing checkpoint and visual explanations.
+I implemented face preprocessing, inference and visual explanations for a team-built video review platform. RetinaFace locates faces and EfficientNet-B4 scores each crop. The service returns a timeline, a gradient heatmap and a frequency spectrum for the highest-scoring face.
 
-| Stage | What I implemented |
-| :--- | :--- |
-| Prepare frames | Locate faces with RetinaFace and crop each face for the classifier. |
-| Score a face | Run EfficientNet-B4 on the crop to obtain a frame-level prediction. |
-| Inspect the decision | Display the score alongside a LayerCAM heatmap so a reviewer can see which regions of the face contributed to that score. |
-
-The heatmap explains a model prediction. It cannot establish which pixels were edited or authenticate an entire video.
+[Analysis report](https://github.com/DoKyems/ForensiFace#inside-the-analysis-report) · [Application screens](https://github.com/DoKyems/ForensiFace#the-team-application) · [Inference code](https://github.com/DoKyems/ForensiFace/blob/main/api.py)
 
 ## Client work
 
