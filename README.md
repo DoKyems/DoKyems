@@ -18,8 +18,8 @@ I co-designed and implemented a multi-scale CNN and proposed pruning each branch
 
 | Project | What I built | Explore |
 | :--- | :--- | :--- |
-| [Blood cell classification](#blood-cell-classification) | A DINOv2 classifier evaluated under FGSM perturbations | [Study design](#blood-cell-classification) |
-| [MOViT](#movit) | 3D sports motion analysis with synchronized video and joint angles | [Web](https://movit3d.com/) · [iOS](https://apps.apple.com/kr/app/movit/id6842790304) |
+| [Blood cell classification](https://github.com/DoKyems/BloodCell-DINOv2) | A DINOv2 classifier evaluated under FGSM perturbations | [Results](https://github.com/DoKyems/BloodCell-DINOv2#two-ways-to-test-the-same-checkpoints) · [Code](https://github.com/DoKyems/BloodCell-DINOv2/tree/main/src) |
+| [MOViT](https://github.com/DoKyems/MOViT) | 3D sports motion analysis with synchronized video and joint angles | [Web](https://movit3d.com/) · [iOS](https://apps.apple.com/kr/app/movit/id6842790304) |
 | [JanusNet](https://github.com/DoKyems/JanusNet) | A hybrid attack on aerial object detection | [Results](https://github.com/DoKyems/JanusNet#validation-results) · [Demo](https://github.com/DoKyems/JanusNet#run-the-demo) |
 | [ForensiFace](#forensiface) | Frame-level deepfake detection and visual explanations | [Inference pipeline](#forensiface) |
 | [Jinsimwoo](https://github.com/DoKyems/Jinsimwoo) | A staff app, timekeeping tool and digital menu used at the restaurant | [Screens](https://github.com/DoKyems/Jinsimwoo) · [Code](https://github.com/DoKyems/Jinsimwoo/tree/main/apps) |
@@ -28,13 +28,17 @@ I co-designed and implemented a multi-scale CNN and proposed pruning each branch
 
 *Individual course project · Sep – Dec 2025*
 
-I fine-tuned selected layers of DINOv2 to classify blood cell images, trained the classifier on adversarial examples and tested it at several FGSM perturbation strengths.
+I trained an eight-class blood cell classifier with a frozen DINOv2 backbone, then fine-tuned the last two blocks, final normalization and head with clean and FGSM examples. I compared the original evaluation with a replay of 10,240 saved images. At the three smallest perturbation strengths, corresponding PNG files were byte-for-byte identical.
+
+[Experiment and results](https://github.com/DoKyems/BloodCell-DINOv2) · [Training code](https://github.com/DoKyems/BloodCell-DINOv2/blob/main/src/train.py) · [Pixel audit](https://github.com/DoKyems/BloodCell-DINOv2/blob/main/src/audit_inputs.py)
 
 ### MOViT
 
 *Independent project · Sep 2026 – Present · [Web](https://movit3d.com/) · [App Store](https://apps.apple.com/kr/app/movit/id6842790304)*
 
 I built and released an iOS and web app that lets athletes scrub through a recording and inspect their 3D pose at any frame. I integrated person detection, tracking and 3D pose estimation, then calculated joint angles from smoothed poses and synchronized the plots with playback.
+
+[Project and iOS build](https://github.com/DoKyems/MOViT) · [Frame-by-frame example](https://github.com/DoKyems/MOViT#follow-one-frame-through-the-app)
 
 ### [JanusNet](https://github.com/DoKyems/JanusNet)
 
@@ -48,7 +52,15 @@ I proposed and implemented a hybrid attack that causes YOLO to miss real objects
 
 *Team capstone · Mar – Jun 2026 · Outstanding Project Award*
 
-I implemented the preprocessing, inference and visualization pipeline. RetinaFace locates faces in each frame, EfficientNet-B4 scores each crop, and LayerCAM highlights the regions that influenced the prediction.
+I built the AI pipeline for reviewing suspected deepfake videos. My work covered face preprocessing, inference with an existing checkpoint and visual explanations.
+
+| Stage | What I implemented |
+| :--- | :--- |
+| Prepare frames | Locate faces with RetinaFace and crop each face for the classifier. |
+| Score a face | Run EfficientNet-B4 on the crop to obtain a frame-level prediction. |
+| Inspect the decision | Display the score alongside a LayerCAM heatmap so a reviewer can see which regions of the face contributed to that score. |
+
+The heatmap explains a model prediction. It cannot establish which pixels were edited or authenticate an entire video.
 
 ## Client work
 
